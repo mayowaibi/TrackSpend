@@ -1,0 +1,31 @@
+{
+	"name": "TrackSpend",
+	"description": "Extension for Amazon that shows the total amount of money spent in previous orders and the total amount of money of an entire wishlist.",
+	"version": "1.0",
+	"manifest_version": 3,
+	"permissions": ["activeTab"],
+	"action": {
+		"default_popup": "html/popup.html",
+		"default_icon": "images/icon2.png"
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://www.amazon.ca/hz/wishlist/*"],
+			"js": ["scripts/wishlist.js"]
+		},
+		{
+			"matches": [
+				"https://www.amazon.ca/your-orders/*",
+				"https://www.amazon.ca/gp/*"
+			],
+			"js": ["scripts/orders.js"]
+		}
+	],
+	"host_permissions": ["https://www.amazon.ca/"],
+	"icons": {
+		"16": "images/icon2.png",
+		"32": "images/icon2.png",
+		"48": "images/icon2.png",
+		"128": "images/icon2.png"
+	}
+}
