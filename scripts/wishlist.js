@@ -29,7 +29,7 @@ function displayTotalPrice() {
 		if (wishlistInfo.nextSibling) {
 			wishlistInfo.parentNode.insertBefore(
 				totalPriceDiv,
-				wishlistInfo.nextSibling
+				wishlistInfo.nextSibling,
 			);
 		} else {
 			wishlistInfo.parentNode.appendChild(totalPriceDiv);
@@ -74,7 +74,7 @@ function displayTotalPrice() {
 				minimumFractionDigits: 2,
 				maximumFractionDigits: 2,
 			});
-			priceSpan.textContent = `$${formatted}`;
+			priceSpan.textContent = `$${formatted} (based on the items with prices on this page)`;
 			console.log("TrackSpend: Updated total to", priceSpan.textContent);
 		}
 
@@ -116,7 +116,7 @@ function onLoad() {
 	console.log("TrackSpend: Load event fired");
 	if (document.getElementById("trackspend-total-price")) {
 		console.log(
-			"TrackSpend: Total already present on load; removing load listener"
+			"TrackSpend: Total already present on load; removing load listener",
 		);
 		window.removeEventListener("load", onLoad);
 		return;
